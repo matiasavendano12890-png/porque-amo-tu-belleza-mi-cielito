@@ -1,0 +1,134 @@
+body {
+    background-color: #f7e0e7; /* Fondo rosa claro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    perspective: 1000px; /* Para la rotación 3D de la tapa */
+}
+
+.sobre {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.7s ease;
+}
+
+/* Parte base del sobre */
+.cuerpo {
+    background-color: #f08080; /* Rosa del sobre */
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    border-radius: 5px;
+}
+
+/* Tapa superior (el triángulo) */
+.tapa {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 100px solid #e96363; /* Color de la tapa cerrada */
+    border-right: 150px solid transparent;
+    border-left: 150px solid transparent;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 4;
+}
+
+/* El corazón en la tapa */
+.corazon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: #fff; /* Blanco para el corazón en el sobre */
+    transform: rotate(-45deg);
+    z-index: 5;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.corazon::before, .corazon::after {
+    content: "";
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+}
+.corazon::before { top: -10px; left: 0; }
+.corazon::after { top: 0; left: 10px; }
+
+/* --------------------------------- */
+/* ESTILOS DE LA CARTA (el contenido) */
+/* --------------------------------- */
+
+.carta {
+    background-color: #ffffff; /* Color del papel */
+    width: 95%; /* Ajustado para el poema largo */
+    height: 95%; /* Ajustado para el poema largo */
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0); /* Posición inicial: abajo */
+    z-index: 3;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 1s cubic-bezier(0.68, -0.55, 0.26, 1.55); /* Animación elástica */
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 3px;
+    overflow-y: auto; /* Permite desplazamiento si el texto es muy largo */
+}
+
+.contenido-carta {
+    opacity: 0; /* Oculto inicialmente */
+    transition: opacity 0.5s 0.7s; /* Retraso para que aparezca después de abrir */
+}
+
+/* Estilo para el título de la carta */
+.contenido-carta h1 {
+    font-size: 1.4em;
+    color: #f08080; /* Color rosa del sobre */
+    text-align: center;
+    margin-bottom: 15px;
+    font-family: 'Times New Roman', serif; /* Una fuente más clásica */
+}
+
+/* Estilo para el texto del poema */
+.contenido-carta p {
+    font-size: 0.9em;
+    line-height: 1.5;
+    text-align: justify;
+    margin-bottom: 10px;
+}
+
+/* --------------------------------- */
+/* CLASE DE APERTURA (El efecto) */
+/* --------------------------------- */
+
+.sobre.abierto .tapa {
+    /* Mueve la tapa hacia atrás 180 grados para abrir el sobre */
+    transform: rotateX(180deg);
+}
+
+.sobre.abierto .carta {
+    /* Mueve la carta hacia arriba, como si saliera del sobre */
+    transform: translateX(-50%) translateY(-220px); /* Subimos un poco más */
+}
+
+.sobre.abierto .contenido-carta {
+    /* Muestra el contenido de la carta */
+    opacity: 1;
+}
+
+.sobre.abierto .corazon {
+    /* Oculta el corazón al abrir el sobre */
+    opacity: 0;
+}
